@@ -13,7 +13,7 @@ Docker wordt vandaag de dag heel erg veel gebruikt in het ontwikkelen van softwa
 TBD
 
 # 3. Basis commando's
-## Basis commando's: images
+## 3.1 Basis commando's: images
 ### Docker build
 Docker build maakt een Docker image (sjabloon voor de container) op basis van een Dockerfile.
 
@@ -59,5 +59,5 @@ Ruimt ongebruikte images van je systeem op.
 ### Docker info
 Toont info over je Docker installatie en systeem
 
-## Basis commando's: Containers
+## 3.2 Basis commando's: Containers
 
