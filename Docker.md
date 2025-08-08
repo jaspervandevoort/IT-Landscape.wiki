@@ -202,3 +202,129 @@ EXPOSE is momenteel niet broodnodig voor onze applicatie. Het opent een interne 
 ```dockerfile
 EXPOSE 80
 ```
+
+# 5. Docker Compose
+## 5.1 Wat is Docker Compose
+Docker Compose is een tool die je gebruikt wanneer een applicatie meerdere containers nodig heeft. Bijvoorbeeld een applicatie die een database nodig heeft. Docker Compose is altijd een YAML bestand, waaruit dan de benodigde containers worden uitgevoerd.
+Hierdoor zijn alle nodige containers op hetzelfde netwerk (waardoor ze met elkaar kunnen communiceren) en heb je maar 1 commando nodig om alles op te starten.
+
+Stel je voor dat je een webapplicatie hebt die bestaat uit:
+- Een webserver (b.v.: nginx)
+- Een backend API (b.v.: Node.js)
+- Een database (b.v.: PostgreSQL)
+
+Met Docker Compose kun je al deze services definiëren in één bestand en ze samen laten samenwerken als één applicatie.
+
+## 5.2 Waarom Docker Compose gebruiken?
+Het maken van een applicatie die meerder containers en hun services gebruikt is niet evident. Docker Compose lost hier heel veel problemen op.
+
+**Eenvoudige opstart** In plaats van meerdere keren `docker run` uit te voeren, kan je nu alles opstarten met `docker-compose up`
+
+**Afhankelijkheden** Je kan in een docker-compose bestand de volgorde van opstarten voor de verschillende services bepalen. Dit zorgt ervoor dat een service niet opstart voordat alles wat ie nodig heeft is opgestart.
+
+**Netwerk automatisering** Normaal gezien kunnen containers niet communiceren met elkaar. Als de containers in een zelfde netwerk zitten kan dit wel. Docker Compose maakt automatisch een netwerk aan, waar de benodigde containers met elkaar communiceren
+
+## 5.3 Voorbeeld Docker Compose bestand
+Laten we een praktisch voorbeeld bekijken van een eenvoudige blog applicatie met een database:
+
+Mijn docker-compose.yml ziet er als volgt uit:
+
+```yaml
+version: '3.8'
+
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./website:/usr/share/nginx/html
+    depends_on:
+      - api
+
+  api:
+    image: node:16-alpine
+    working_dir: /app
+    volumes:
+      - ./api:/app
+    command: npm start
+    environment:
+      - DATABASE_URL=postgresql://user:password@db:5432/blogdb
+    depends_on:
+      - db
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=blogdb
+    volumes:
+      - blog_data:/var/lib/postgresql/data
+
+volumes:
+  blog_data:
+```
+
+### version
+Specificeert welke versie van de Docker Compose syntax wordt gebruikt. Versie 3.8 is een stabiele en veel gebruikte versie.
+
+```yaml
+version: '3.8'
+```
+
+### services
+Hier definieer je alle containers die onderdeel zijn van je applicatie. Elke service wordt een aparte container.
+
+### web service
+Dit is onze webserver die gebruik maakt van nginx. De service draait op poort 8080 en koppelt lokale bestanden aan de container. Door `depends_on` wacht deze service tot de API service beschikbaar is.
+
+```yaml
+web:
+  image: nginx:alpine
+  ports:
+    - "8080:80"
+  volumes:
+    - ./website:/usr/share/nginx/html
+  depends_on:
+    - api
+```
+
+### api service
+Dit is onze backend API die draait op Node.js. De service koppelt lokale code aan de container en stelt omgevingsvariabelen in voor de database connectie.
+
+```yaml
+api:
+  image: node:16-alpine
+  working_dir: /app
+  volumes:
+    - ./api:/app
+  command: npm start
+  environment:
+    - DATABASE_URL=postgresql://user:password@db:5432/blogdb
+  depends_on:
+    - db
+```
+
+### db service
+Dit is onze PostgreSQL database. De service stelt credentials in via omgevingsvariabelen en gebruikt een named volume voor persistente data opslag.
+
+```yaml
+db:
+  image: postgres:13
+  environment:
+    - POSTGRES_USER=user
+    - POSTGRES_PASSWORD=password
+    - POSTGRES_DB=blogdb
+  volumes:
+    - blog_data:/var/lib/postgresql/data
+```
+
+### volumes
+Definieert named volumes die data persistent opslaan, zelfs als containers worden verwijderd. Dit zorgt ervoor dat je database data behouden blijft.
+
+```yaml
+volumes:
+  blog_data:
+```
+
