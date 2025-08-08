@@ -163,3 +163,42 @@ Geeft gedetailleerde informatie over een container.
 ```bash
 docker inspect <container-naam-of-id>
 ```
+
+# 4. Dockerfile
+
+## 4.1 Wat is een Dockerfile?
+Een Dockerfile is een tekstbestand dat een blauwdruk vormt voor het bouwen van een Docker image. Deze gebruiken we om onze container te maken. In zo'n Dockerfile staan instructies voor het opzetten van de omgeving, het bouwen van de applicatie en het maken van een image om de applicatie uit te voeren in een container.
+
+## 4.2 Voorbeeld Dockerfile
+Als voorbeeld ga ik een eenvoudige applicatie maken die "Hello World" weergeeft op het scherm. Dit doe ik aan de hand van een simpel HTML-bestand voor de tekst en een CSS-bestand om het geheel wat fraaier te maken.
+
+Mijn Dockerfile ziet er als volgt uit:
+
+```dockerfile
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/
+COPY style.css /usr/share/nginx/html/
+EXPOSE 80
+```
+
+### FROM
+From is de basis van een dockerfile, het specificeert de basis image waarop de container gebouwd wordt. Ik gebruik in dit geval nginx omdat het een simpele webserver is, perfect voor dit voorbeeld!
+
+```dockerfile
+FROM nginx:alpine
+```
+
+### COPY
+Op de locatie waar ik mijn Dockerfile bouw, staat een HTML- en CSS bestand zodat onze website effectief iets laat zien. Deze laat ik kopiëren van mijn computer naar de container. De bestemming van deze bestanden is de standaard webroot van Nginx. Hierdoor worden deze bestanden automatisch getoond door de webserver.
+
+```dockerfile
+COPY index.html /usr/share/nginx/html/
+COPY style.css /usr/share/nginx/html/
+```
+
+### EXPOSE
+EXPOSE is momenteel niet broodnodig voor onze applicatie. Het opent een interne poort in de container voor wanneer we meerdere containers in hetzelfde Docker netwerk hebben, zodat ze via deze poort kunnen communiceren.
+
+```dockerfile
+EXPOSE 80
+```
