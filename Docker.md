@@ -8,3 +8,56 @@ Containerisatie (het verpakken van applicaties in een container) bestond al voor
 
 ## 1.3 Huidige toepassingen
 Docker wordt vandaag de dag heel erg veel gebruikt in het ontwikkelen van software en applicaties. Het biedt verschillende oplossingen voor problemen die vaak voorkomen bij ontwikkelaars.
+
+# 2. Docker installeren
+TBD
+
+# 3. Basis commando's
+## Basis commando's: images
+### Docker build
+Docker build maakt een Docker image (sjabloon voor de container) op basis van een Dockerfile.
+
+**Parameters:**
+- `-t, --tag`: geeft je image een naam
+- `-f, --file`: gebruikt een andere dockerfile dan de standaard (?)
+- `-q, --quiet`: laat alleen de image ID als output zien
+- `--no-cahce`: bouwt opnieuw zonder gebruik te maken van de cache. Dit is handig als het builden van een image echt niet lukt, met --no-cache begin je van een schone lei.
+
+**Voorbeeld van gebruik**
+`docker build -t first-project --no-cache .`
+
+### Docker Images
+Toont alle Docker images die opgeslagen zijn op het systeem
+> **-a of --all** toont ook tussenliggende images. (uitleg: bij elke stap in een Dockerfile maakt Docker een nieuwe laag. Deze lagen worden opgeslagen als aparte tussenliggende images)
+
+> **-q of --quiet** toont alleen image ID's.
+
+> **--filter** filtert images op criteria.
+
+**Voorbeeld van gebruik**
+`docker images -a -q`
+
+### Docker rmi
+Verwijdert docker images van het systeem.
+> **-f of --force** forceert het verwijderen van een image ook al draaien er nog containers.
+
+
+**Voorbeeld van gebruik**
+`docker rmi -f`
+
+### Docker image prune
+Ruimt ongebruikte images van je systeem op.
+> **-a of --all** voor alle ongebruikte images te verwijderen.
+
+> **-f of --force** vraagt geen bevestiging aan de gebruiker.
+
+> **--filter** verwijdert enkel images die voldoen aan een criteria.
+
+**Voorbeeld van gebruik**
+`docker rmi -f <image-naam-of-id>`
+
+### Docker info
+Toont info over je Docker installatie en systeem
+
+## Basis commando's: Containers
+
