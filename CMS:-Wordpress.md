@@ -22,3 +22,75 @@ cd wordpress-docker
 ## 2.2 Docker-compose aanmaken
 Wat een Docker compose bestand is eerder al aan bod gekomen, dus ga ik enkel verdiepen op enkel stukken van het bestand. Ik kies ervoor om deze te maken met Visual Studio Code maar eender welke tekst editor is prima. Mijn bestand ziet er zo uit:
 
+```yaml
+services:
+  wordpress:
+    image: wordpress:latest
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wordpress_data:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  wordpress_data:
+  db_data:
+```
+
+## 2.3 Stap 3: Containers starten
+Normaal gezien zitten we in de juiste projectmap en klopt onze docker-compose.yml file ook. Er is natuurlijk maar 1 manier om hier achter te komen en dat is door onze containers op te starten!
+
+dit doen we met docker-compose up
+
+Belangrijk: voor een eerste keer opstarten is dit commando handig, je gaat alle logs van zowel Wordpress en MySQL live zien in de terminal en kan zo direct eventuele fout meldingen zien. Eens dat de containers runnen is het geen slecht idee om -d eraan toe te voegen zodat deze processen in de achtergrond verlopen.
+
+we krijgen volgend beeld in de terminal:
+INSERT IMAGE HERE!!!!!
+
+Dit laten we even draaien tot we een bevestiging krijgen dat alles goed werkt of er iets fout loopt.
+
+Normaal na een 2 tal minuutjes kunnen we nu naar localhost:8080 en krijgen we volgend scherm:
+
+INSERT IMAGE HERE!!!!!
+
+Als dit gelukt is kunnen we verder.
+
+## 2.4 Stap 4: 
+We beginnen natuurlijk met een taal te kiezen, mijn keuze gaat naar nederlands.
+
+Hierna krijgen we een welkom scherm waar we de benodigde informatie moeten invullen.
+
+INSERT IMAGE HERE!!!!!!
+
+Klik hierna op Wordpress installeren.
+
+INSERT IMAGE HERE!!!!!!
+
+### 3. Het maken van een CV op Wordpress
+
+Wanneer we ingelogd zijn op wordpress zien we dit scherm:
+
+INSERT IMAGE HERE!!!!!!
+
+We klikken op pagina's om een overzicht te krijgen van welke pagina's onze Wordpress site momenteel heeft. Daarna kiezen we pagina toevoegen. We krijgen een selectie aan patronen die door Wordpress worden aangeboden. Ik kies voor het patroob "Cv/Bio" omdat dit perfect uitkomt voor de opdracht.
+
+INSERT IMAGE HERE!!!!!!
+
+
+
