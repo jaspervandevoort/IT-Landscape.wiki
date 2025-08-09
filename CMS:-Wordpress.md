@@ -14,3 +14,11 @@ Een aantal voorbeelden van populaire sites die ook met Wordpress zijn gemaakt zi
 ## 2.1 Stap 1: een projectmap aanmaken
 De opstart van een wordpress omgeving in Docker is vrij makkelijk we beginnen bij het begin. Ik maak een projectmap via de terminal van Docker. Dit kan ook handmatig met Verkenner op windows, zolang we maar een plaats hebben waar alles opgeslagen wordt. Ik maak een projectmap met de volgende commando's:
 
+```bash
+mkdir wordpress-docker
+cd wordpress-docker
+```
+
+## 2.2 Docker-compose aanmaken
+Wat een Docker compose bestand is eerder al aan bod gekomen, dus ga ik enkel verdiepen op enkel stukken van het bestand. Ik kies ervoor om deze te maken met Visual Studio Code maar eender welke tekst editor is prima. Mijn bestand ziet er zo uit:
+
