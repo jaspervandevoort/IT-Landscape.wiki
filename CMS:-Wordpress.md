@@ -9,3 +9,8 @@ Een aantal voorbeelden van populaire sites die ook met Wordpress zijn gemaakt zi
 * BBC America (www.bbcamerica.com/)
 * de blog van het witte huis (www.whitehouse.gov/blog)
 * de TED Blog ([www.blog.ted.com](http://www.blog.ted.com/))
+
+# 2. Wordpress installeren
+## 2.1 Stap 1: een projectmap aanmaken
+De opstart van een wordpress omgeving in Docker is vrij makkelijk we beginnen bij het begin. Ik maak een projectmap via de terminal van Docker. Dit kan ook handmatig met Verkenner op windows, zolang we maar een plaats hebben waar alles opgeslagen wordt. Ik maak een projectmap met de volgende commando's:
+
