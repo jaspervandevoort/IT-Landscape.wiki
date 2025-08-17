@@ -61,36 +61,41 @@ dit doen we met docker-compose up
 Belangrijk: voor een eerste keer opstarten is dit commando handig, je gaat alle logs van zowel Wordpress en MySQL live zien in de terminal en kan zo direct eventuele fout meldingen zien. Eens dat de containers runnen is het geen slecht idee om -d eraan toe te voegen zodat deze processen in de achtergrond verlopen.
 
 we krijgen volgend beeld in de terminal:
-INSERT IMAGE HERE!!!!!
+<img width="1472" height="395" alt="Screenshot 2025-08-08 211031" src="https://github.com/user-attachments/assets/b2e7bafc-bdda-4071-b431-65b8c48a8ea0" />
 
 Dit laten we even draaien tot we een bevestiging krijgen dat alles goed werkt of er iets fout loopt.
 
 Normaal na een 2 tal minuutjes kunnen we nu naar localhost:8080 en krijgen we volgend scherm:
+<img width="544" height="733" alt="Screenshot 2025-08-08 211258" src="https://github.com/user-attachments/assets/7780c664-80de-48ae-8220-38ca51587fd3" />
 
-INSERT IMAGE HERE!!!!!
 
 Als dit gelukt is kunnen we verder.
 
-## 2.4 Stap 4: 
+## 2.4 Stap 4: Instellen van Wordpress
 We beginnen natuurlijk met een taal te kiezen, mijn keuze gaat naar nederlands.
 
 Hierna krijgen we een welkom scherm waar we de benodigde informatie moeten invullen.
 
-INSERT IMAGE HERE!!!!!!
+<img width="785" height="849" alt="Screenshot 2025-08-08 211503" src="https://github.com/user-attachments/assets/560b5f6b-11b7-48c8-986e-183c5ab99c7a" />
 
-Klik hierna op Wordpress installeren.
 
-INSERT IMAGE HERE!!!!!!
+Als alles ingevuld is klikken we hierna op Wordpress installeren. We krijgen dan volgend scherm te zien en weten dat de installatie succesvol is.
+
+<img width="751" height="419" alt="Screenshot 2025-08-08 211538" src="https://github.com/user-attachments/assets/eaaa558d-3e77-4255-9bf4-197617d72465" />
+
 
 ### 3. Het maken van een CV op Wordpress
 
 Wanneer we ingelogd zijn op wordpress zien we dit scherm:
 
-INSERT IMAGE HERE!!!!!!
+<img width="1690" height="523" alt="Screenshot 2025-08-08 214305" src="https://github.com/user-attachments/assets/2c9d9ad4-ca81-4ae0-8de9-2612a0b8e886" />
+
 
 We klikken op pagina's om een overzicht te krijgen van welke pagina's onze Wordpress site momenteel heeft. Daarna kiezen we pagina toevoegen. We krijgen een selectie aan patronen die door Wordpress worden aangeboden. Ik kies voor het patroob "Cv/Bio" omdat dit perfect uitkomt voor de opdracht.
 
-INSERT IMAGE HERE!!!!!!
+<img width="1782" height="831" alt="Screenshot 2025-08-08 211727" src="https://github.com/user-attachments/assets/7649b353-fa03-429e-90d6-181870e060e8" />
 
+Nadat ik de foto’s heb aangepast en de tekst ook krijg ik dit resultaat:
+<img width="963" height="843" alt="Screenshot 2025-08-08 214027" src="https://github.com/user-attachments/assets/6f046d52-aaed-4057-a3d1-fcee79123db1" />
 
 
