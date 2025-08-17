@@ -84,7 +84,7 @@ Als alles ingevuld is klikken we hierna op Wordpress installeren. We krijgen dan
 <img width="751" height="419" alt="Screenshot 2025-08-08 211538" src="https://github.com/user-attachments/assets/eaaa558d-3e77-4255-9bf4-197617d72465" />
 
 
-## 3. Het maken van een CV op Wordpress
+# 3. Het maken van een CV op Wordpress
 
 Wanneer we ingelogd zijn op wordpress zien we dit scherm:
 
