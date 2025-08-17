@@ -8,6 +8,10 @@ Containerisatie (het verpakken van applicaties in een container) bestond al voor
 ## 1.3 Huidige toepassingen
 Docker wordt vandaag de dag heel erg veel gebruikt in het ontwikkelen van software en applicaties. Het biedt verschillende oplossingen voor problemen die vaak voorkomen bij ontwikkelaars.
 
+Het belangrijkste voordeel is dat Docker het "het werkt op mijn machine" probleem oplost. Code die werkt op de computer van de ontwikkelaar, werkt nu ook op andere machines dankzij containers.
+
+Docker wordt ook veel gebruikt voor microservices, kleine, onafhankelijke diensten die samen een applicatie vormen. Elke service draait in zijn eigen container, wat het beheer en onderhoud vereenvoudigt. Voor samenwerking betekent dit dat nieuwe ontwikkelaars direct kunnen beginnen werken zonder eerst hun ontwikkelomgeving op te moeten zetten.
+
 # 2. Docker installeren
 We beginnen natuurlijk met Docker te downloaden en de juiste versie te kiezen voor ons apparaat. In dit geval Windows.
 <img width="468" height="486" alt="Screenshot 2025-08-07 154104" src="https://github.com/user-attachments/assets/82c20b07-c1d8-4ace-9f73-473512c4fe1d" />
