@@ -17,7 +17,7 @@ Enkele praktische toepassingen hiervan zijn:
 **opmerking:** aangezien dat we in het gedeelte over Docker en over CMS heb ik de basis van een docker-compose uitgelegd en ga ik dat hier nu niet doen. speciale zaken vermeld ik natuurlijk wel.
 
 ## 2.1: Docker-Compose
-```
+```yml
 services:
     mongo:
         image: mongo:latest
