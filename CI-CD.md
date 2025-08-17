@@ -1,7 +1,7 @@
 # 1. CI/CD Pipeline
 ## 1.1 Wat is CI/CD?
 
-Continuous Integration en Continuous Deployment (CI/CD) zijn manieren van van softwareontwikkeling die vandaag de dag veel gebruikt worden. bij Continuous Integration wordt gewijzigde code automatisch getest en gebuild in een gedeelde repository. 
+Continuous Integration en Continuous Deployment (CI/CD) zijn manieren van van softwareontwikkeling die vandaag de dag veel gebruikt worden. Bij Continuous Integration wordt gewijzigde code automatisch getest en gebuild in een gedeelde repository. 
 
 Continous Deployment is dan weer het automatisch deployen van wijzigingen nadat ze tests hebben doorstaan.
 
