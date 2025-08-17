@@ -1,5 +1,5 @@
 # 1. Docker in een notendop
-## 1.1 Wat is docker?
+## 1.1 Wat is Docker?
 Docker is een platform dat het mogelijk maakt om applicaties en hun benodigdheden te verpakken en te delen in containers. De bedoeling van containers is dat deze licht zijn en alles bevatten wat de applicatie nodig heeft om te werken (bijvoorbeeld: code, runtime, bibliotheken, …). Hierdoor voorkom je heel wat praktische problemen.
 
 ## 1.2 Historische context
@@ -8,7 +8,7 @@ Containerisatie (het verpakken van applicaties in een container) bestond al voor
 ## 1.3 Huidige toepassingen
 Docker wordt vandaag de dag heel erg veel gebruikt in het ontwikkelen van software en applicaties. Het biedt verschillende oplossingen voor problemen die vaak voorkomen bij ontwikkelaars.
 
-Het belangrijkste voordeel is dat Docker het "het werkt op mijn machine" probleem oplost. Code die werkt op de computer van de ontwikkelaar, werkt nu ook op andere machines dankzij containers.
+Het belangrijkste voordeel is dat Docker het "het werkt op mijn machine"-probleem oplost. Code die werkt op de computer van de ontwikkelaar, werkt nu ook op andere machines dankzij containers.
 
 Docker wordt ook veel gebruikt voor microservices, kleine, onafhankelijke diensten die samen een applicatie vormen. Elke service draait in zijn eigen container, wat het beheer en onderhoud vereenvoudigt. Voor samenwerking betekent dit dat nieuwe ontwikkelaars direct kunnen beginnen werken zonder eerst hun ontwikkelomgeving op te moeten zetten.
 
@@ -16,30 +16,26 @@ Docker wordt ook veel gebruikt voor microservices, kleine, onafhankelijke dienst
 We beginnen natuurlijk met Docker te downloaden en de juiste versie te kiezen voor ons apparaat. In dit geval Windows.
 <img width="468" height="486" alt="Screenshot 2025-08-07 154104" src="https://github.com/user-attachments/assets/82c20b07-c1d8-4ace-9f73-473512c4fe1d" />
 
-We volgen de instructies van het installatie programma en Docker desktop opent automatisch.
+We volgen de instructies van het installatieprogramma en Docker Desktop opent automatisch.
 
 <img width="1248" height="716" alt="Screenshot 2025-08-07 161749" src="https://github.com/user-attachments/assets/0e12b1f2-5396-459c-9ae2-b797d2108487" />
 
-Wanneer ik alles geïnstalleerd heb krijg ik de error dat virtualisatie niet ondersteund wordt. Mijn oplossing was Windows up to date brengen en WSL via powershell te installeren. bron: https://learn.microsoft.com/en-us/windows/wsl/install
+Wanneer ik alles geïnstalleerd heb krijg ik de foutmelding dat virtualisatie niet ondersteund wordt. Mijn oplossing was Windows up-to-date brengen en WSL via PowerShell te installeren. Bron: https://learn.microsoft.com/en-us/windows/wsl/install
 
 Wanneer alles geïnstalleerd is en werkt zoals het hoort krijgen we dit beeld te zien:
 <img width="1263" height="714" alt="Screenshot 2025-08-07 184026" src="https://github.com/user-attachments/assets/85af016f-e6c1-4640-8795-6eab76da7018" />
 
+# 3. Basiscommando's
 
-
-# 3. Basis commando's
-
-
-
-## 3.1 Basis commando's: images
+## 3.1 Basiscommando's: images
 
 ### Docker build
 Docker build maakt een Docker image (sjabloon voor de container) op basis van een Dockerfile.
 
 **Parameters:**
 - `-t, --tag`: geeft je image een naam
-- `-f, --file`: gebruikt een andere dockerfile dan de standaard
-- `-q, --quiet`: laat alleen de image ID als output zien
+- `-f, --file`: gebruikt een andere Dockerfile dan de standaard
+- `-q, --quiet`: laat alleen de image-ID als output zien
 - `--no-cache`: bouwt opnieuw zonder gebruik te maken van de cache. Dit is handig als het builden van een image echt niet lukt, met --no-cache begin je van een schone lei
 
 **Voorbeeld van gebruik:**
@@ -47,12 +43,12 @@ Docker build maakt een Docker image (sjabloon voor de container) op basis van ee
 docker build -t first-project --no-cache .
 ```
 
-### Docker Images
+### Docker images
 Toont alle Docker images die opgeslagen zijn op het systeem.
 
 **Parameters:**
 - `-a, --all`: toont ook tussenliggende images (uitleg: bij elke stap in een Dockerfile maakt Docker een nieuwe laag. Deze lagen worden opgeslagen als aparte tussenliggende images)
-- `-q, --quiet`: toont alleen image ID's
+- `-q, --quiet`: toont alleen image-ID's
 - `--filter`: filtert images op criteria
 
 **Voorbeeld van gebruik:**
@@ -61,7 +57,7 @@ docker images -a -q
 ```
 
 ### Docker rmi
-Verwijdert docker images van het systeem.
+Verwijdert Docker images van het systeem.
 
 **Parameters:**
 - `-f, --force`: forceert het verwijderen van een image ook al draaien er nog containers
@@ -77,19 +73,19 @@ Ruimt ongebruikte images van je systeem op.
 **Parameters:**
 - `-a, --all`: verwijdert alle ongebruikte images
 - `-f, --force`: vraagt geen bevestiging aan de gebruiker
-- `--filter`: verwijdert enkel images die voldoen aan een criteria
+- `--filter`: verwijdert enkel images die voldoen aan een criterium
 
 ### Docker info
-Toont info over je Docker installatie en systeem.
+Toont informatie over je Docker-installatie en systeem.
 
-## 3.2 Basis commando's: Containers
+## 3.2 Basiscommando's: Containers
 
 ### Docker run
 Start een nieuwe container.
 
 **Parameters:**
 - `-d, --detach`: zorgt ervoor dat de container in de achtergrond opgestart wordt
-- `-p, --publish`: kent een port toe aan de container
+- `-p, --publish`: kent een poort toe aan de container
 - `-it`: start de container interactief op met een terminal
 - `--name`: geeft een naam aan de container
 
@@ -135,7 +131,7 @@ Toont draaiende containers.
 
 **Parameters:**
 - `-a, --all`: laat alle containers zien, ook degene die gestopt zijn
-- `-q, --quiet`: laat alleen container ID's zien
+- `-q, --quiet`: laat alleen container-ID's zien
 - `-f, --filter`: filtert de containers
 
 **Voorbeeld van gebruik:**
@@ -147,7 +143,7 @@ docker ps -a
 Laat de logs/output van een container zien.
 
 **Parameters:**
-- `-f, --follow`: laat de logs zien in real time
+- `-f, --follow`: laat de logs zien in real-time
 - `--tail <aantal>`: laat de laatste aantal regels zien aan de hand van het getal dat je meegeeft
 
 **Voorbeeld van gebruik:**
@@ -200,14 +196,14 @@ EXPOSE 80
 ```
 
 ### FROM
-From is de basis van een dockerfile, het specificeert de basis image waarop de container gebouwd wordt. Ik gebruik in dit geval nginx omdat het een simpele webserver is, perfect voor dit voorbeeld!
+FROM is de basis van een Dockerfile, het specificeert de basisimage waarop de container gebouwd wordt. Ik gebruik in dit geval nginx omdat het een simpele webserver is, perfect voor dit voorbeeld!
 
 ```dockerfile
 FROM nginx:alpine
 ```
 
 ### COPY
-Op de locatie waar ik mijn Dockerfile bouw, staat een HTML- en CSS bestand zodat onze website effectief iets laat zien. Deze laat ik kopiëren van mijn computer naar de container. De bestemming van deze bestanden is de standaard webroot van Nginx. Hierdoor worden deze bestanden automatisch getoond door de webserver.
+Op de locatie waar ik mijn Dockerfile bouw, staat een HTML- en CSS-bestand zodat onze website effectief iets laat zien. Deze laat ik kopiëren van mijn computer naar de container. De bestemming van deze bestanden is de standaard webroot van Nginx. Hierdoor worden deze bestanden automatisch getoond door de webserver.
 
 ```dockerfile
 COPY index.html /usr/share/nginx/html/
@@ -215,41 +211,39 @@ COPY style.css /usr/share/nginx/html/
 ```
 
 ### EXPOSE
-EXPOSE is momenteel niet broodnodig voor onze applicatie. Het opent een interne poort in de container voor wanneer we meerdere containers in hetzelfde Docker netwerk hebben, zodat ze via deze poort kunnen communiceren.
+EXPOSE is momenteel niet broodnodig voor onze applicatie. Het opent een interne poort in de container voor wanneer we meerdere containers in hetzelfde Docker-netwerk hebben, zodat ze via deze poort kunnen communiceren.
 
 ```dockerfile
 EXPOSE 80
 ```
 
 # 5. Docker Compose
-## 5.1 Wat is Docker Compose
-Docker Compose is een tool die je gebruikt wanneer een applicatie meerdere containers nodig heeft. Bijvoorbeeld een applicatie die een database nodig heeft. Docker Compose is altijd een YAML bestand, waaruit dan de benodigde containers worden uitgevoerd.
+## 5.1 Wat is Docker Compose?
+Docker Compose is een tool die je gebruikt wanneer een applicatie meerdere containers nodig heeft. Bijvoorbeeld een applicatie die een database nodig heeft. Docker Compose is altijd een YAML-bestand, waaruit dan de benodigde containers worden uitgevoerd.
 Hierdoor zijn alle nodige containers op hetzelfde netwerk (waardoor ze met elkaar kunnen communiceren) en heb je maar 1 commando nodig om alles op te starten.
 
 Stel je voor dat je een webapplicatie hebt die bestaat uit:
-- Een webserver (b.v.: nginx)
-- Een backend API (b.v.: Node.js)
-- Een database (b.v.: PostgreSQL)
+- Een webserver (bijvoorbeeld: nginx)
+- Een backend-API (bijvoorbeeld: Node.js)
+- Een database (bijvoorbeeld: PostgreSQL)
 
 Met Docker Compose kun je al deze services definiëren in één bestand en ze samen laten samenwerken als één applicatie.
 
 ## 5.2 Waarom Docker Compose gebruiken?
-Het maken van een applicatie die meerder containers en hun services gebruikt is niet evident. Docker Compose lost hier heel veel problemen op.
+Het maken van een applicatie die meerdere containers en hun services gebruikt is niet evident. Docker Compose lost hier heel veel problemen op.
 
-**Eenvoudige opstart** In plaats van meerdere keren `docker run` uit te voeren, kan je nu alles opstarten met `docker-compose up`
+**Eenvoudige opstart** In plaats van meerdere keren `docker run` uit te voeren, kun je nu alles opstarten met `docker-compose up`
 
-**Afhankelijkheden** Je kan in een docker-compose bestand de volgorde van opstarten voor de verschillende services bepalen. Dit zorgt ervoor dat een service niet opstart voordat alles wat ie nodig heeft is opgestart.
+**Afhankelijkheden** Je kunt in een docker-compose-bestand de volgorde van opstarten voor de verschillende services bepalen. Dit zorgt ervoor dat een service niet opstart voordat alles wat het nodig heeft is opgestart.
 
-**Netwerk automatisering** Normaal gezien kunnen containers niet communiceren met elkaar. Als de containers in een zelfde netwerk zitten kan dit wel. Docker Compose maakt automatisch een netwerk aan, waar de benodigde containers met elkaar communiceren
+**Netwerkautomatisering** Normaal gesproken kunnen containers niet communiceren met elkaar. Als de containers in een zelfde netwerk zitten kan dit wel. Docker Compose maakt automatisch een netwerk aan, waar de benodigde containers met elkaar communiceren
 
-## 5.3 Voorbeeld Docker Compose bestand
-Laten we een praktisch voorbeeld bekijken van een eenvoudige blog applicatie met een database:
+## 5.3 Voorbeeld Docker Compose-bestand
+Laten we een praktisch voorbeeld bekijken van een eenvoudige blogapplicatie met een database:
 
 Mijn docker-compose.yml ziet er als volgt uit:
 
 ```yaml
-version: '3.8'
-
 services:
   web:
     image: nginx:alpine
@@ -284,18 +278,11 @@ volumes:
   blog_data:
 ```
 
-### version
-Specificeert welke versie van de Docker Compose syntax wordt gebruikt. Versie 3.8 is een stabiele en veel gebruikte versie.
-
-```yaml
-version: '3.8'
-```
-
 ### services
 Hier definieer je alle containers die onderdeel zijn van je applicatie. Elke service wordt een aparte container.
 
 ### web service
-Dit is onze webserver die gebruik maakt van nginx. De service draait op poort 8080 en koppelt lokale bestanden aan de container. Door `depends_on` wacht deze service tot de API service beschikbaar is.
+Dit is onze webserver die gebruik maakt van nginx. De service draait op poort 8080 en koppelt lokale bestanden aan de container. Door `depends_on` wacht deze service tot de API-service beschikbaar is.
 
 ```yaml
 web:
@@ -309,7 +296,7 @@ web:
 ```
 
 ### api service
-Dit is onze backend API die draait op Node.js. De service koppelt lokale code aan de container en stelt omgevingsvariabelen in voor de database connectie.
+Dit is onze backend-API die draait op Node.js. De service koppelt lokale code aan de container en stelt omgevingsvariabelen in voor de databaseconnectie.
 
 ```yaml
 api:
@@ -325,7 +312,7 @@ api:
 ```
 
 ### db service
-Dit is onze PostgreSQL database. De service stelt credentials in via omgevingsvariabelen en gebruikt een named volume voor persistente data opslag.
+Dit is onze PostgreSQL-database. De service stelt credentials in via omgevingsvariabelen en gebruikt een named volume voor persistente dataopslag.
 
 ```yaml
 db:
@@ -339,10 +326,9 @@ db:
 ```
 
 ### volumes
-Definieert named volumes die data persistent opslaan, zelfs als containers worden verwijderd. Dit zorgt ervoor dat je database data behouden blijft.
+Definieert named volumes die data persistent opslaan, zelfs als containers worden verwijderd. Dit zorgt ervoor dat je databasedata behouden blijft.
 
 ```yaml
 volumes:
   blog_data:
 ```
-
