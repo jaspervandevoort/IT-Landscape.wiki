@@ -9,9 +9,23 @@ Containerisatie (het verpakken van applicaties in een container) bestond al voor
 Docker wordt vandaag de dag heel erg veel gebruikt in het ontwikkelen van software en applicaties. Het biedt verschillende oplossingen voor problemen die vaak voorkomen bij ontwikkelaars.
 
 # 2. Docker installeren
-TBD
+We beginnen natuurlijk met Docker te downloaden en de juiste versie te kiezen voor ons apparaat. In dit geval Windows.
+<img width="468" height="486" alt="Screenshot 2025-08-07 154104" src="https://github.com/user-attachments/assets/82c20b07-c1d8-4ace-9f73-473512c4fe1d" />
+
+We volgen de instructies van het installatie programma en Docker desktop opent automatisch.
+
+<img width="1248" height="716" alt="Screenshot 2025-08-07 161749" src="https://github.com/user-attachments/assets/0e12b1f2-5396-459c-9ae2-b797d2108487" />
+
+Wanneer ik alles geïnstalleerd heb krijg ik de error dat virtualisatie niet ondersteund wordt. Mijn oplossing was Windows up to date brengen en WSL via powershell te installeren. bron: https://learn.microsoft.com/en-us/windows/wsl/install
+
+Wanneer alles geïnstalleerd is en werkt zoals het hoort krijgen we dit beeld te zien:
+<img width="1263" height="714" alt="Screenshot 2025-08-07 184026" src="https://github.com/user-attachments/assets/85af016f-e6c1-4640-8795-6eab76da7018" />
+
+
 
 # 3. Basis commando's
+
+
 
 ## 3.1 Basis commando's: images
 
